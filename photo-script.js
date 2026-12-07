@@ -17,35 +17,37 @@
     document.body.appendChild(backdrop);
   }
 
-  function openMenu() {
-    navLinks.classList.add('open');
-    backdrop.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    menuBtn.setAttribute('aria-expanded', 'true');
-  }
-  function closeMenu() {
-    navLinks.classList.remove('open');
-    backdrop.classList.remove('active');
-    document.body.style.overflow = '';
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }
-  function toggleMenu() {
-    if (navLinks.classList.contains('open')) closeMenu();
-    else openMenu();
-  }
+  if (menuBtn && navLinks) {
+    function openMenu() {
+      navLinks.classList.add('open');
+      backdrop.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      menuBtn.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      backdrop.classList.remove('active');
+      document.body.style.overflow = '';
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    function toggleMenu() {
+      if (navLinks.classList.contains('open')) closeMenu();
+      else openMenu();
+    }
 
-  if (menuBtn) menuBtn.addEventListener('click', toggleMenu);
-  backdrop.addEventListener('click', closeMenu);
+    menuBtn.addEventListener('click', toggleMenu);
+    backdrop.addEventListener('click', closeMenu);
 
-  navLinks.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth <= 768) closeMenu();
+    navLinks.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) closeMenu();
+      });
     });
-  });
 
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 768) closeMenu();
-  });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  }
 
   /* ── Scroll Reveal (Bidirectional Controller) ────── */
   const reveals = document.querySelectorAll('.reveal');
@@ -63,13 +65,13 @@
         const rect = el.getBoundingClientRect();
 
         if (scrollingDown) {
-          if (rect.top <= windowHeight - 40 && rect.bottom >= 0) {
+          if (rect.top <= windowHeight - 24 && rect.bottom >= 0) {
             el.classList.add('visible');
           }
         } else {
-          if (rect.top > windowHeight - 200) {
+          if (rect.top > windowHeight - 20) {
             el.classList.remove('visible');
-          } else if (rect.top <= windowHeight - 200 && rect.bottom >= 0) {
+          } else if (rect.top <= windowHeight - 20 && rect.bottom >= 0) {
             el.classList.add('visible');
           }
         }

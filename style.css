@@ -280,14 +280,12 @@ button {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 300;
   background: linear-gradient(180deg, #222831 0%, #181c24 100%);
   border-bottom: 1px solid #0d1016;
   box-shadow:
     0 1px 0 rgba(255,255,255,0.07),
     0 12px 28px rgba(0,0,0,0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   padding-top: env(safe-area-inset-top, 0px);
 }
 
@@ -583,9 +581,7 @@ button {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(4, 6, 9, 0.7);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(4, 6, 9, 0.65);
   z-index: 150;
   opacity: 0;
   transition: opacity 0.25s var(--ease-out);
@@ -2596,7 +2592,6 @@ footer strong {
    ══════════════════════════════════════════════════════════ */
 
 /* ── 16A. Large Tablets & Narrow Desktops (max-width: 1024px) ── */
-   ══════════════════════════════════════════════════════════ */
 @media (max-width: 1024px) {
   .realms-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2613,23 +2608,22 @@ footer strong {
   }
   .realms-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 22px;
     margin-top: 32px;
   }
   .world-card--photo {
     grid-column: span 1;
   }
   .world-card {
-    padding: 18px;
+    padding: 20px;
   }
   .card-title {
-    font-size: 21px;
+    font-size: 22px;
   }
 }
 
 
 /* ── 16B. Tablets & Medium Screens (max-width: 960px) ── */
-   ══════════════════════════════════════════════════════════ */
 @media (max-width: 960px) {
   .wrap {
     width: min(100% - 40px, var(--max));
@@ -2638,8 +2632,12 @@ footer strong {
   .hero {
     grid-template-columns: 1fr;
     padding: 40px 0 60px;
-    gap: 40px;
+    gap: 36px;
     min-height: auto;
+  }
+
+  .hero-copy {
+    max-width: 100%;
   }
 
   .portrait {
@@ -2668,8 +2666,8 @@ footer strong {
     border-bottom: 2px solid #060809;
   }
   .feature-case img {
-    min-height: 320px;
-    height: 320px;
+    min-height: 300px;
+    height: 300px;
   }
   .feature-copy {
     padding: 36px 30px;
@@ -2685,27 +2683,30 @@ footer strong {
   }
 
   .nav {
-    height: 70px;
+    height: 68px;
   }
 
   .brand {
     font-size: 14px;
-    padding: 8px 12px;
+    padding: 8px 14px;
     gap: 8px;
   }
 
   /* Hamburger Switch */
   .menu {
     display: inline-flex;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
   }
 
   /* Tactile Mobile Slide-Down Drawer */
   .nav-links {
     position: fixed;
-    top: calc(72px + env(safe-area-inset-top, 0px));
+    top: calc(70px + env(safe-area-inset-top, 0px));
     left: 16px;
     right: 16px;
-    padding: 20px;
+    padding: 18px;
     flex-direction: column;
     align-items: stretch;
     background: linear-gradient(180deg, #262d39 0%, #181d26 60%, #12151c 100%);
@@ -2718,7 +2719,7 @@ footer strong {
       0 8px 24px rgba(0,0,0,0.8),
       var(--rim);
     z-index: 200;
-    gap: 12px;
+    gap: 10px;
     opacity: 0;
     transform: translateY(-16px) scale(0.97);
     pointer-events: none;
@@ -2736,7 +2737,7 @@ footer strong {
     width: 100%;
     justify-content: center;
     font-size: 14px;
-    padding: 13px 20px;
+    padding: 12px 20px;
     border-radius: var(--r-md);
   }
 
@@ -2744,46 +2745,64 @@ footer strong {
     width: 100%;
     justify-content: center;
     font-size: 14px;
-    padding: 14px 20px;
+    padding: 13px 20px;
     margin-top: 4px;
   }
 
-  /* Hero Adjustments */
+  /* Hero Adjustments — Clean 1-column stack preserving PC visual proportions */
   .hero {
-    padding: 30px 0 48px;
-    gap: 32px;
+    grid-template-columns: 1fr;
+    padding: 28px 0 44px;
+    gap: 28px;
+    min-height: auto;
+  }
+
+  .hero-copy {
+    max-width: 100%;
   }
 
   .hero h1, .page-title {
-    font-size: clamp(38px, 11vw, 56px);
-    letter-spacing: -2.5px;
-    margin: 14px 0 18px;
+    font-size: clamp(36px, 10vw, 52px);
+    letter-spacing: -2.2px;
+    margin: 10px 0 16px;
     line-height: 0.95;
   }
 
   .lead {
     font-size: 15px;
     line-height: 1.68;
+    max-width: 100%;
   }
 
+  /* Keep primary and secondary CTAs side-by-side just like PC web look */
   .actions {
-    margin-top: 26px;
-    gap: 12px;
+    margin-top: 24px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
-  .actions .button, .actions .text-link {
-    width: 100%;
+  .actions .button,
+  .actions .text-link,
+  .actions .button-secondary {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 12.5px;
     text-align: center;
     justify-content: center;
+    white-space: nowrap;
   }
 
-  /* Mobile Studio Monitor Frame */
+  /* Mobile Studio Monitor Frame — Uniform bezel like PC reference monitor */
   .portrait {
-    height: 390px;
-    padding: 12px 12px 42px;
-    border-radius: var(--r-lg);
+    height: 380px;
+    padding: 12px;
+    border-radius: var(--r-xl);
   }
   .portrait-screen {
-    border-radius: var(--r-md);
+    border-radius: var(--r-lg);
   }
   .portrait img {
     object-position: center 30%;
@@ -2818,22 +2837,22 @@ footer strong {
   }
 
   .portrait .caption {
-    left: 18px;
-    right: 18px;
-    bottom: 46px;
-    font-size: 14.5px;
-    line-height: 1.3;
+    left: 22px;
+    right: 22px;
+    bottom: 20px;
+    font-size: 14px;
+    line-height: 1.35;
   }
 
-  /* Mini-Stats on Phone */
+  /* Mini-Stats on Phone — Keep 3-column horizontal digital readout rack like PC */
   .mini-stats {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 28px;
+    gap: 10px;
+    margin-top: 24px;
   }
   .mini-stats > div {
-    padding: 12px 10px;
-    text-align: center;
+    padding: 13px 12px;
+    text-align: left;
   }
   .mini-stats b {
     font-size: 22px;
@@ -2843,39 +2862,41 @@ footer strong {
     font-size: 8.5px;
     letter-spacing: 0.5px;
     margin-top: 6px;
-    white-space: normal;
+    white-space: nowrap;
   }
 
-  /* Metallic Strip */
+  /* Metallic Strip — Preserve compact recessed badge look from PC */
   .strip {
-    padding: 20px 0;
+    padding: 18px 0;
   }
   .strip-inner {
     flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
     text-align: center;
   }
   .strip strong {
-    font-size: 14px;
-    line-height: 1.4;
+    font-size: 13.5px;
+    line-height: 1.45;
   }
   .strip span {
     align-self: center;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 8px 12px;
+    width: auto;
+    max-width: 100%;
+    padding: 6px 14px;
+    font-size: 10px;
+    letter-spacing: 1px;
   }
 
   /* Sections */
   .section {
-    padding: 60px 0;
+    padding: 56px 0;
   }
   .section-head {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 32px;
+    margin-bottom: 30px;
   }
   .section-head p {
     max-width: 100%;
@@ -2883,7 +2904,7 @@ footer strong {
   .section h2 {
     font-size: clamp(30px, 8.5vw, 44px);
     letter-spacing: -1.8px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   /* Single Column Grids on Phones */
@@ -2897,21 +2918,33 @@ footer strong {
     gap: 18px;
   }
 
+  .swiss-grid-box {
+    margin-bottom: 0;
+    padding: 20px;
+  }
+
   /* Capability Cards */
   .card-image, .project-image-wrap img {
-    height: 190px;
+    height: 200px;
   }
   .card h3 {
     font-size: 18px;
   }
 
   /* Featured Case Study */
+  .feature-case {
+    grid-template-columns: 1fr;
+  }
+  .feature-case-screen {
+    border-right: none;
+    border-bottom: 2px solid #060809;
+  }
   .feature-case img {
     min-height: 220px;
     height: 220px;
   }
   .feature-copy {
-    padding: 28px 20px;
+    padding: 26px 20px;
   }
   .feature-copy h3 {
     font-size: 26px;
@@ -2929,9 +2962,9 @@ footer strong {
     font-size: 13.5px;
   }
 
-  /* Panels & Lists */
+  /* Panels & Lists — Keep left-label / right-spec console layout like PC */
   .panel {
-    padding: 26px 20px;
+    padding: 24px 18px;
   }
   .panel h3 {
     font-size: 20px;
@@ -2939,14 +2972,28 @@ footer strong {
   .list li {
     padding: 12px 14px;
     font-size: 12.5px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .list li b {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .list li span {
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: right;
+    flex-shrink: 0;
+    max-width: 48%;
   }
 
   /* About Page */
   .about-photo {
-    min-height: 330px;
-    height: 350px;
-    padding: 12px 12px 12px;
+    min-height: 340px;
+    height: 360px;
+    padding: 12px;
   }
   .about-photo-inner {
     min-height: 100%;
@@ -3007,7 +3054,7 @@ footer strong {
 
   /* Page Hero — Inner Discipline Pages */
   .page-hero {
-    padding: 52px 0 32px;
+    padding: 40px 0 30px;
   }
   .page-hero p {
     font-size: 14.5px;
@@ -3017,43 +3064,52 @@ footer strong {
     margin-bottom: 0;
   }
   .page-hero .actions {
-    margin-top: 26px;
+    margin-top: 24px;
   }
 
-  /* Persistent Realm Header Responsive (768px) */
-  /* Stack back button + tab bar vertically */
+  /* Persistent Realm Header Responsive (768px) — Single-row console bar like PC */
   .realm-header {
-    height: auto;
-    min-height: 56px;
-    padding: 10px 0;
-    padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    height: 60px;
+    padding: 0;
+    padding-top: env(safe-area-inset-top, 0px);
   }
   .realm-header-inner {
-    flex-direction: column;
+    flex-direction: row;
     gap: 8px;
-    align-items: stretch;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .realm-back-btn span:not(.realm-back-arrow) {
+    display: none;
   }
   .realm-back-btn {
-    align-self: flex-start;
+    padding: 7px 11px;
+    min-height: 36px;
+    flex-shrink: 0;
   }
-
-  /* Horizontally scrollable tab bar — no wrapping, no scrollbar */
   .realm-tabs-bar {
     display: flex;
+    flex: 1 1 auto;
     flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    width: 100%;
-    padding: 4px;
+    gap: 4px;
+    padding: 3px;
+    min-width: 0;
     box-sizing: border-box;
   }
   .realm-tabs-bar::-webkit-scrollbar {
     display: none;
   }
   .realm-tab {
-    padding: 9px 14px;
-    font-size: 12px;
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 11px;
+    gap: 4px;
     flex-shrink: 0;
   }
 }
@@ -3061,12 +3117,12 @@ footer strong {
 /* ── 16D. Mid-Size Smartphones (max-width: 480px) ── */
 @media (max-width: 480px) {
   .hero h1, .page-title {
-    font-size: clamp(34px, 10.5vw, 46px);
-    letter-spacing: -2.2px;
+    font-size: clamp(34px, 9.8vw, 44px);
+    letter-spacing: -2px;
   }
 
   .page-hero {
-    padding: 44px 0 28px;
+    padding: 34px 0 26px;
   }
   .page-hero p {
     font-size: 14px;
@@ -3077,13 +3133,26 @@ footer strong {
   }
 
   .section h2 {
-    font-size: clamp(28px, 8.5vw, 40px);
+    font-size: clamp(28px, 8.2vw, 38px);
     letter-spacing: -1.5px;
+  }
+
+  /* Card Topbar metadata compact fit so all 3 tags stay on one line like PC */
+  .card-topbar {
+    font-size: 9.5px;
+    gap: 6px;
+  }
+  .card-dimension,
+  .card-badge--film,
+  .film-stamp,
+  .world-card--photo .card-channel {
+    font-size: 9px;
+    letter-spacing: 0.3px;
   }
 
   /* Card images slightly shorter */
   .card-image, .project-image-wrap img {
-    height: 170px;
+    height: 185px;
   }
 
   /* Panels tighter padding */
@@ -3109,7 +3178,8 @@ footer strong {
   }
 
   /* Design card shadow reduced to prevent off-screen clipping */
-  .world-card--design {
+  .world-card--design,
+  .swiss-grid-box {
     box-shadow: 4px 4px 0 #121315;
   }
   .world-card--design:hover {
@@ -3122,18 +3192,15 @@ footer strong {
     padding: 20px 16px;
   }
 
-  /* Persistent Realm Header Responsive (480px) */
-  /* Hide back button label text — keep arrow icon only */
-  .realm-back-btn span:not(.realm-back-arrow) {
-    display: none;
-  }
+  /* Realm tabs compact fit on 375px–430px phones */
   .realm-back-btn {
-    padding: 8px 14px;
-    min-height: 40px;
+    padding: 6px 10px;
+    min-height: 34px;
   }
   .realm-tab {
-    padding: 8px 12px;
-    font-size: 11.5px;
+    padding: 6px 5px;
+    font-size: 10.5px;
+    gap: 3px;
   }
 }
 
@@ -3144,39 +3211,54 @@ footer strong {
   }
 
   .hero h1, .page-title {
-    font-size: clamp(32px, 10vw, 42px);
-    letter-spacing: -2px;
+    font-size: clamp(32px, 9.5vw, 40px);
+    letter-spacing: -1.8px;
   }
 
   .page-hero {
-    padding: 40px 0 24px;
+    padding: 30px 0 22px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+  .actions .button,
+  .actions .text-link,
+  .actions .button-secondary {
+    padding: 11px 10px;
+    font-size: 12px;
   }
 
   .portrait {
-    height: 330px;
+    height: 350px;
+    padding: 10px;
   }
   .portrait .caption {
     font-size: 13px;
-    bottom: 40px;
+    left: 18px;
+    right: 18px;
+    bottom: 16px;
   }
 
+  /* Keep 3-column mini-stats rack just like PC even on 360px–400px phones */
   .mini-stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
   .mini-stats > div {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 14px;
+    display: block;
+    padding: 11px 10px;
     text-align: left;
   }
   .mini-stats b {
-    font-size: 20px;
+    font-size: 19px;
     margin: 0;
   }
   .mini-stats span {
-    margin: 0;
+    font-size: 8px;
+    letter-spacing: 0.3px;
+    margin-top: 5px;
+    white-space: nowrap;
   }
 
   .stat b {
@@ -3203,7 +3285,6 @@ footer strong {
 
 /* ══════════════════════════════════════════════════════════
    [SEC-17] ACCESSIBILITY (PREFERS-REDUCED-MOTION)
-   ══════════════════════════════════════════════════════════ */
    ══════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

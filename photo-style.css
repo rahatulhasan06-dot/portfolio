@@ -370,13 +370,18 @@ body.page-fade-out {
 }
 .menu:hover { transform: translateY(2px); box-shadow: inset 0 3px 8px rgba(73,53,34,.20); border-color: var(--crimson); }
 
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+}
+
 /* Nav backdrop */
 .nav-backdrop {
   display: none;
   position: fixed;
   inset: 0;
   background: rgba(43,33,25,.42);
-  backdrop-filter: sepia(.25);
   z-index: 150;
   opacity: 0;
   transition: opacity .25s ease;
@@ -891,11 +896,59 @@ footer strong { color: var(--ink); }
     font-size: 13px; padding: 13px 20px;
   }
 
-  .page-hero { padding: 52px 0 32px; }
+  /* Persistent Realm Header Responsive (768px) — Single-row console bar like PC */
+  .realm-header,
+  .realm-header--photo {
+    height: 60px;
+    padding: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .realm-header-inner {
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .realm-back-btn--photo span:not(.realm-back-arrow) {
+    display: none;
+  }
+  .realm-back-btn--photo {
+    padding: 7px 11px;
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+  .realm-tabs-bar--photo {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+    padding: 3px;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .realm-tabs-bar--photo::-webkit-scrollbar {
+    display: none;
+  }
+  .realm-tabs-bar--photo .realm-tab {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 7px 4px;
+    font-size: 9.5px;
+    letter-spacing: 0;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .page-hero { padding: 40px 0 30px; }
   .page-title {
-    font-size: clamp(38px, 11vw, 56px);
-    letter-spacing: -2px;
-    margin: 14px 0 18px;
+    font-size: clamp(36px, 10vw, 52px);
+    letter-spacing: -1.8px;
+    margin: 12px 0 16px;
     line-height: 0.95;
   }
   .page-hero p, .page-hero .lead, .lead {
@@ -905,11 +958,25 @@ footer strong { color: var(--ink); }
     margin-top: 0;
     margin-bottom: 0;
   }
-  .page-hero .actions {
-    margin-top: 26px;
-    gap: 12px;
+  .page-hero .actions,
+  .actions {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
   }
-
+  .actions .button,
+  .actions .text-link {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    text-align: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
 
   .strip-inner { flex-direction: column; align-items: center; gap: 10px; text-align: center; }
 
@@ -918,12 +985,13 @@ footer strong { color: var(--ink); }
     gap: 18px;
   }
   .photo-card--wide { grid-column: span 1; }
-  .photo-card--wide .photo-frame-wrap img { height: 200px; }
+  .photo-card--wide .photo-frame-wrap img { height: 210px; }
 
   .philosophy-grid {
     grid-template-columns: 1fr;
     gap: 18px;
   }
+  .section { padding: 56px 0; }
   .section-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 32px; }
 
   .footer-inner { flex-direction: column; gap: 12px; text-align: center; }
@@ -933,15 +1001,25 @@ footer strong { color: var(--ink); }
    MID-SIZE PHONES (max-width: 480px)
    ══════════════════════════════════════════════════════ */
 @media (max-width: 480px) {
-  .page-hero { padding: 44px 0 28px; }
+  .page-hero { padding: 34px 0 26px; }
   .page-title {
-    font-size: clamp(34px, 10.5vw, 46px);
+    font-size: clamp(34px, 9.8vw, 44px);
     letter-spacing: -1.5px;
     line-height: 0.95;
     margin: 12px 0 16px;
   }
   .page-hero p, .page-hero .lead, .lead {
     font-size: 14px;
+  }
+  .realm-back-btn--photo {
+    padding: 6px 10px;
+    min-height: 34px;
+  }
+  .realm-tabs-bar--photo .realm-tab {
+    padding: 6px 5px;
+    font-size: 10px;
+    letter-spacing: 0;
+    gap: 3px;
   }
 }
 
@@ -950,17 +1028,22 @@ footer strong { color: var(--ink); }
    ══════════════════════════════════════════════════════ */
 @media (max-width: 400px) {
   .wrap { width: calc(100% - 24px); }
-  .page-hero { padding: 40px 0 24px; }
+  .page-hero { padding: 30px 0 22px; }
   .page-title {
-    font-size: clamp(30px, 10vw, 40px) !important;
+    font-size: clamp(30px, 9.5vw, 40px) !important;
     letter-spacing: -1.5px;
     line-height: 0.95;
     margin: 10px 0 14px;
   }
-  .section { padding: 40px 0; }
+  .actions { gap: 8px; }
+  .actions .button, .actions .text-link {
+    padding: 11px 10px;
+    font-size: 12px;
+  }
+  .section { padding: 44px 0; }
   .section h2 { font-size: clamp(26px, 8vw, 36px); }
-  .photo-frame-wrap img { height: 185px !important; }
-  .philosophy-card { padding: 18px 14px; }
+  .photo-frame-wrap img { height: 190px !important; }
+  .philosophy-card { padding: 20px 16px; }
   .footer-inner { flex-direction: column; gap: 10px; text-align: center; }
 }
 

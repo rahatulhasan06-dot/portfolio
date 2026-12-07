@@ -1,0 +1,12 @@
+{
+  "name": "rahat-ul-hassan-portfolio",
+  "private": true,
+  "version": "7.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "node --check server.js && node --check script.js && node --check photo-script.js",
+    "lint": "node --check server.js && node --check script.js && node --check photo-script.js",
+    "start": "node server.js"
+  }
+}

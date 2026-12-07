@@ -179,15 +179,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (scrollingDown) {
           // When scrolling down: fade in smoothly as soon as element enters the screen
-          if (rect.top <= windowHeight - 40 && rect.bottom >= 0) {
+          if (rect.top <= windowHeight - 24 && rect.bottom >= 0) {
             el.classList.add('visible');
           }
         } else {
-          // When scrolling up: fade out when element moves down into the exit zone
-          // (fades out while still in the lower 200px of the viewport, so user sees it fade out)
-          if (rect.top > windowHeight - 200) {
+          // When scrolling up: only reset when element moves back below the bottom viewport edge
+          if (rect.top > windowHeight - 20) {
             el.classList.remove('visible');
-          } else if (rect.top <= windowHeight - 200 && rect.bottom >= 0) {
+          } else if (rect.top <= windowHeight - 20 && rect.bottom >= 0) {
             el.classList.add('visible');
           }
         }
